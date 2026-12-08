@@ -51,18 +51,72 @@ function landing(){return `<section class="hero"><div class="pat"></div>${icon(1
 <section class="hero" style="margin-top:32px"><div class="pat"></div><h1>Ready to begin your quest?</h1><button class="btn gold" onclick="go('auth','up')">Start Your Journey</button><button class="btn ghost" onclick="go('auth','in')">Log in</button></section>`}
 const LV=['A0 Absolute Beginner','A1 Beginner','A2 Elementary','B1 Intermediate','B2 Upper Intermediate','C1–C2 Advanced'];
 const $=s=>document.getElementById(s),sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-let users=JSON.parse(localStorage.tq_users||'{}'),cur=localStorage.tq_cur||null,me=cur&&users[cur];
-const save=()=>{try{localStorage.tq_users=JSON.stringify(users);localStorage.tq_cur=cur||''}catch(e){}};
+let users = {};
+let cur = null;
+let me = null;
+
+const save = () => {
+  try {
+    localStorage.tq_users = JSON.stringify(users);
+    localStorage.tq_cur = cur || '';
+  } catch(e) {}
+
+  if (me && cur && window.tqSave) {
+    window.tqSave(me, cur);
+  }
+};
 const say=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='th-TH';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
 const all=()=>U.flatMap(u=>u.items.map(i=>({th:i[0],rom:i[1],en:i[2],u:u.id})));
 function go(v,a){view=v;arg=a;render()}let view='land',arg;
 function nav(){$('lg').innerHTML=icon(36)+'<span class="wm">THAIQUEST</span>';$('nav').innerHTML=me?['dash:Dashboard','road:Roadmap','daily:Daily','notebook:Mistakes','vocab:Vocabulary','profile:Profile','help:Help'].map(x=>{const[k,l]=x.split(':');return`<button onclick="go('${k}')">${l}</button>`}).join(''):''}
-function auth(mode){const n=$('un').value.trim(),p=$('pw').value;if(!n||p.length<4){$('err').textContent='Enter a name and a password of 4+ characters.';return}
+async function auth(mode) {
+  const n = $('un').value.trim();
+  const p = $('pw').value;
+  const err = $('err');
+
+  if (!/^[a-zA-Z0-9_]{3,20}$/.test(n)) {
+    err.textContent = 'Username must be 3–20 letters, numbers or underscores.';
+    return;
+  }
+
+  if (p.length < 6) {
+    err.textContent = 'Password must be at least 6 characters.';
+    return;
+  }
+
+  try {
+    const account = await window.tqAuth(mode, n, p);
+
+    cur = n;
+    me = account;
+    users[n] = account;
+
+    save();
+    go('dash');
+
+  } catch (e) {
+    console.error(e);
+
+    if (e.code === 'auth/email-already-in-use') {
+      err.textContent = 'Username already taken.';
+    } else if (e.code === 'auth/invalid-credential') {
+      err.textContent = 'Wrong username or password.';
+    } else {
+      err.textContent = 'Account error: ' + e.message;
+    }
+  }
+}{const n=$('un').value.trim(),p=$('pw').value;if(!n||p.length<4){$('err').textContent='Enter a name and a password of 4+ characters.';return}
  const h=btoa(unescape(encodeURIComponent(p)));
  if(mode=='up'){if(users[n]){$('err').textContent='Name already taken.';return}users[n]={h,xp:0,streak:0,last:'',done:{},exam:{},miss:{},vocab:{}}}
  else if(!users[n]||users[n].h!=h){$('err').textContent='Wrong name or password.';return}
  cur=n;me=users[n];save();go('dash')}
-function out(){cur=null;me=null;save();go('land')}
+async function out() {
+  await window.tqLogout();
+  cur = null;
+  me = null;
+  users = {};
+  go('land');
+}
 function lvOpen(l){return l==1||(me.exam['L'+(l-1)]||0)>=80}
 function bump(xp){me.xp+=xp;const d=new Date().toDateString();if(me.last!=d){const y=new Date(Date.now()-864e5).toDateString();me.streak=me.last==y?me.streak+1:1;me.last=d}save()}
 function weak(){return Object.entries(me.miss).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>e[0])}
@@ -117,7 +171,106 @@ function exam(){run(mk(all(),16,1),'Level 1 Boss Exam',(p,b)=>{me.exam.L1=Math.m
 render();
 const TP={auth:'Choose a username and a password of 4+ characters. Your progress is saved in this browser, so use the same one next time.',dash:'Start with the Next lesson button. Pass all four unit tests (60%+) to unlock the Level 1 Boss Exam. Come back daily to grow your streak. See Help for more tips.',road:'Study each unit, take its test, then the Boss Exam. You need 80% to unlock the next level, and you can retake as often as you like.',lesson:'Tap 🔊 on each card and say the word out loud. Read the culture corner, then take the unit test when you feel ready.',daily:'Eight quick questions from words you have studied. Correct answers collect words; mistakes return later.',notebook:'Words you miss are saved here. Practise them until they disappear from the list.',vocab:'Every word you answer correctly is collected here. Tap 🔊 to hear it again.',profile:'Progress stays saved after you log out. Log out when you share a device.'};
 function addTip(){const t=TP[view];if(t&&!document.querySelector('.opt,#slot'))$('app').insertAdjacentHTML('beforeend',`<div class="card tip">💡 <b>Tip:</b> ${t}</div>`)}
-const _r=render;render=function(){_r();addTip()};</script><script type="module">
+const _r=render;render=function(){_r();addTip()};</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAW8FrEDHpoorAnMVqpHStnOXDv_lJukqE",
+  authDomain: "thaiquesty.firebaseapp.com",
+  projectId: "thaiquesty",
+  storageBucket: "thaiquesty.firebasestorage.app",
+  messagingSenderId: "951950960702",
+  appId: "1:951950960702:web:505f424dbc6c7db2ca496f"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+console.log("THAIQUEST Firebase initialized!");
+
+window.tqAuth = async (mode, username, password) => {
+  const email = username.toLowerCase() + "@thaiquest.app";
+
+  let credential;
+
+  if (mode === 'up') {
+    credential = await createUserWithEmailAndPassword(
+      auth, email, password
+    );
+
+    const account = {
+      username,
+      xp: 0,
+      streak: 0,
+      last: '',
+      done: {},
+      exam: {},
+      miss: {},
+      vocab: {}
+    };
+
+    await setDoc(
+      doc(db, "users", credential.user.uid),
+      account
+    );
+
+    return account;
+  }
+
+  credential = await signInWithEmailAndPassword(
+    auth, email, password
+  );
+
+  const snapshot = await getDoc(
+    doc(db, "users", credential.user.uid)
+  );
+
+  if (!snapshot.exists()) {
+    throw new Error("Account progress document not found.");
+  }
+
+  return snapshot.data();
+};
+
+window.tqSave = async (account, username) => {
+  if (!auth.currentUser) return;
+
+  try {
+    await setDoc(
+      doc(db, "users", auth.currentUser.uid),
+      {
+        ...account,
+        username
+      }
+    );
+    console.log("THAIQUEST progress saved!");
+  } catch (e) {
+    console.error("Could not save progress:", e);
+  }
+};
+
+window.tqLogout = async () => {
+  await signOut(auth);
+};
+
+</script>
+
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
   import { getFirestore } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
