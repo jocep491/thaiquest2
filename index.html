@@ -117,4 +117,21 @@ function exam(){run(mk(all(),16,1),'Level 1 Boss Exam',(p,b)=>{me.exam.L1=Math.m
 render();
 const TP={auth:'Choose a username and a password of 4+ characters. Your progress is saved in this browser, so use the same one next time.',dash:'Start with the Next lesson button. Pass all four unit tests (60%+) to unlock the Level 1 Boss Exam. Come back daily to grow your streak. See Help for more tips.',road:'Study each unit, take its test, then the Boss Exam. You need 80% to unlock the next level, and you can retake as often as you like.',lesson:'Tap 🔊 on each card and say the word out loud. Read the culture corner, then take the unit test when you feel ready.',daily:'Eight quick questions from words you have studied. Correct answers collect words; mistakes return later.',notebook:'Words you miss are saved here. Practise them until they disappear from the list.',vocab:'Every word you answer correctly is collected here. Tap 🔊 to hear it again.',profile:'Progress stays saved after you log out. Log out when you share a device.'};
 function addTip(){const t=TP[view];if(t&&!document.querySelector('.opt,#slot'))$('app').insertAdjacentHTML('beforeend',`<div class="card tip">💡 <b>Tip:</b> ${t}</div>`)}
-const _r=render;render=function(){_r();addTip()};</script></body></html>
+const _r=render;render=function(){_r();addTip()};</script><script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAW8FrEDHpoorAnMVqpHStnOXDv_lJukqE",
+    authDomain: "thaiquesty.firebaseapp.com",
+    projectId: "thaiquesty",
+    storageBucket: "thaiquesty.firebasestorage.app",
+    messagingSenderId: "951950960702",
+    appId: "1:951950960702:web:505f424dbc6c7db2ca496f"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  console.log("THAIQUEST Firebase connected!");
+</script></body></html>
