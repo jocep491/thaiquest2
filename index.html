@@ -1,120 +1,17 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>THAIQUEST · Your Journey. Your Thai. Your Quest.</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23382719'/%3E%3Ccircle cx='50' cy='56' r='34' fill='none' stroke='%23E9B95B' stroke-width='5'/%3E%3Cpath d='M50 6L74 17 50 28 26 17z' fill='%23D97745'/%3E%3Ctext x='50' y='74' text-anchor='middle' font-size='50' font-weight='700' fill='%23FAF6ED'%3E%E0%B8%81%3C/text%3E%3C/svg%3E"><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700&family=Noto+Sans+Thai:wght@500;700&display=swap" rel="stylesheet"><style>
-:root{--bg:#FAF6ED;--card:#FFFFFF;--ink:#292521;--br:#382719;--or:#D97745;--gold:#E9B95B;--mut:#7d6a5a;--ok:#3d8b4f;--bad:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#2a1a11;--card:#3b2417;--ink:#f6e9d2;--mut:#c9a98e}}
-:root[data-theme=dark]{--bg:#2a1a11;--card:#3b2417;--ink:#f6e9d2;--mut:#c9a98e}
-*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif}
-#app{animation:pg .4s ease}@keyframes pg{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.wm{font-family:Unbounded,system-ui,sans-serif;font-weight:800;letter-spacing:.5px;color:var(--or)}.wm.big{font-size:clamp(28px,7vw,52px);color:var(--gold)}
-.logo{display:flex;align-items:center;gap:10px;cursor:pointer}.ft{text-align:center;color:var(--mut);padding:24px;font-size:14px}
-.hero{position:relative;overflow:hidden;background:var(--br);color:#FAF6ED;border-radius:28px;text-align:center;padding:44px 20px;margin:8px 0 20px}.hero>*{position:relative}
-.hero .pat{position:absolute;inset:0;opacity:.12;background:radial-gradient(circle at 50% 100%,transparent 45%,var(--gold) 46% 48%,transparent 49%) 0 0/48px 28px}
-.hero h1{font-size:clamp(24px,5vw,38px);margin:14px 0 6px}.slg{color:var(--gold);letter-spacing:2px;font-size:13px;text-transform:uppercase}
-.btn.gold{background:var(--gold);color:var(--br)}.btn.ghost{background:none;color:#FAF6ED;border:2px solid var(--gold)}
-.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--br);font-weight:800;margin-right:8px}
-.tag{font-size:12px;background:var(--gold);color:var(--br);border-radius:10px;padding:2px 8px;margin-left:6px}.sec{margin-top:28px}
-header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;flex-wrap:wrap;gap:8px}
-h1,h2,h3{margin:.3em 0}.logo{font-weight:800;font-size:22px;color:var(--or);letter-spacing:1px;cursor:pointer}
-nav button{background:none;border:0;color:var(--ink);padding:6px 10px;cursor:pointer;font:inherit}
-main{max-width:860px;margin:0 auto;padding:12px 20px 40px}
-.card{background:var(--card);border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 4px 18px #38271914;transition:transform .2s,box-shadow .2s}.card:hover{box-shadow:0 8px 26px #38271926}
-.card:hover{transform:translateY(-2px)}
-.btn{background:var(--or);color:#fff;border:0;border-radius:24px;padding:10px 20px;font:600 15px inherit;cursor:pointer;margin:4px 4px 4px 0}
-.btn.alt{background:none;color:var(--ink);border:2px solid var(--or)}.btn:disabled{opacity:.4;cursor:not-allowed}
-.opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--mut);border-radius:14px;padding:10px 14px;margin:6px 0;font:inherit;cursor:pointer}
-.opt.ok{border-color:var(--ok);background:#3d8b4f33}.opt.bad{border-color:var(--bad);background:#c0392b33}
-.th{font-size:30px}.rom{color:var(--mut);font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.bar{height:10px;background:var(--bg);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--or));border-radius:6px;transition:width .6s}
-.tok{display:inline-block;background:var(--or);color:#fff;border-radius:12px;padding:6px 12px;margin:4px;cursor:pointer;font-size:20px}
-.lock{opacity:.5}input{width:100%;padding:10px;border-radius:12px;border:2px solid var(--mut);background:var(--bg);color:var(--ink);margin:6px 0;font:inherit}
-.tip{border-left:4px solid var(--or);padding-left:12px;color:var(--mut)}
-</style></head><body><header><span class="logo" id="lg" onclick="go(me?'dash':'land')"></span><nav id="nav"></nav></header><main id="app"></main><footer class="ft">Your Journey. Your Thai. Your Quest.</footer><script>
-const U=[
-{id:'greet',t:'Greetings',lv:1,culture:'Men end polite sentences with ครับ (khrap), women with ค่ะ (kha). สวัสดี works for hello and goodbye, usually with a wai (palms together).',
-items:[['สวัสดี','sa-wat-dee','hello'],['ขอบคุณ','khop khun','thank you'],['ขอโทษ','khor thot','sorry / excuse me'],['ใช่','chai','yes'],['ไม่ใช่','mai chai','no (not so)'],['ลาก่อน','laa gon','goodbye'],['สบายดีไหม','sa-baai dee mai','how are you?'],['ครับ','khrap','polite particle (male)'],['ค่ะ','kha','polite particle (female)']],
-sent:[{en:'Thank you (male speaker)',w:['ขอบคุณ','ครับ']},{en:'Thank you (female speaker)',w:['ขอบคุณ','ค่ะ']},{en:'Hello (male speaker)',w:['สวัสดี','ครับ']}]},
-{id:'num',t:'Numbers 1–10',lv:1,culture:'Thai numerals ๑ ๒ ๓ exist, but Arabic digits are used in daily life, shops and prices.',
-items:[['หนึ่ง','nueng','one (1)'],['สอง','song','two (2)'],['สาม','saam','three (3)'],['สี่','sii','four (4)'],['ห้า','haa','five (5)'],['หก','hok','six (6)'],['เจ็ด','jet','seven (7)'],['แปด','paet','eight (8)'],['เก้า','gao','nine (9)'],['สิบ','sip','ten (10)']],
-sent:[{en:'I want two',w:['ผม','เอา','สอง']},{en:'Five baht',w:['ห้า','บาท']}]},
-{id:'cons',t:'First Consonants',lv:1,culture:'Thai has 44 consonants in three classes (mid, high, low). Each is taught with a keyword, e.g. ก ไก่ “g, as in chicken”.',
-items:[['ก','gor gai','g (chicken)'],['ข','khor khai','kh (egg)'],['ม','mor maa','m (horse)'],['น','nor nuu','n (mouse)'],['ด','dor dek','d (child)'],['บ','bor baimai','b (leaf)'],['ล','lor ling','l (monkey)'],['ร','ror ruea','r (boat)']],
-sent:[{en:'My name is Tom (male)',w:['ผม','ชื่อ','ทอม']}]},
-{id:'tone',t:'Five Tones',lv:1,culture:'Thai has 5 tones: mid, low, falling, high, rising. The same syllable “mai” changes meaning with tone.',
-items:[['ไม่','mai (falling)','not / no'],['ใหม่','mai (low)','new'],['ไม้','mái (high)','wood'],['ไหม','măi (rising)','question particle “?”'],['มา','maa (mid)','to come'],['ม้า','máa (high)','horse'],['หมา','măa (rising)','dog']],
-sent:[{en:'Not new',w:['ไม่','ใหม่']}]}];
-const icon=s=>`<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-label="THAIQUEST"><rect width="100" height="100" rx="24" fill="#382719"/><circle cx="50" cy="56" r="34" fill="none" stroke="#E9B95B" stroke-width="4"/><path d="M16 56h6M78 56h6M50 84v6" stroke="#E9B95B" stroke-width="3"/><path d="M50 6L74 17 50 28 26 17z" fill="#D97745"/><path d="M38 24v7q12 6 24 0v-7M74 17v12" fill="#E9B95B" stroke="#E9B95B" stroke-width="2"/><path d="M76 40l-13 3 9 9z" fill="#D97745"/><text x="50" y="74" text-anchor="middle" font-size="44" font-weight="700" fill="#FAF6ED" font-family="Noto Sans Thai,Sarabun,sans-serif">ก</text></svg>`;
-function landing(){return `<section class="hero"><div class="pat"></div>${icon(104)}<div class="wm big">THAIQUEST</div><div class="slg">Your Journey. Your Thai. Your Quest.</div><h1>Master Thai. One Quest at a Time.</h1><p>Learn Thai from absolute beginner to advanced with listening, sentence building and real exams that prove you understand, not just memorize.</p><button class="btn gold" onclick="go('auth','up')">Start Your Journey</button><button class="btn ghost" onclick="document.getElementById('levels').scrollIntoView({behavior:'smooth'})">Explore Levels</button></section>
-<h2 class="sec">Your dashboard</h2><div class="card"><div class="grid"><div><b style="font-size:26px">1,240</b><div class="rom">XP earned</div></div><div><b style="font-size:26px">🔥 12</b><div class="rom">day streak</div></div><div><b style="font-size:26px">86%</b><div class="rom">latest test</div></div></div><div class="bar" style="margin-top:12px"><i style="width:68%"></i></div><p class="rom">Preview · your real progress, weak spots and next lesson appear here</p></div>
-<h2 class="sec" id="levels">Six levels, one journey</h2><div class="grid">${LV.map((l,i)=>`<div class="card"><span class="num">${i+1}</span><b>${l}</b><span class="tag">${i?'Unlocks by exam':'Open now'}</span></div>`).join('')}</div>
-<h2 class="sec">Exams that prove it</h2><div class="card">Every unit ends with a test, and every level ends with a Boss Exam. Score 80% or more to unlock the next level. Below that, you see each mistake, why it was wrong, and which lessons to review before retaking.</div>
-<h2 class="sec">Thai Survival Mode <span class="tag">Coming soon</span></h2><div class="card">Drop into a simulated Thai day (the market, a taxi, a restaurant) and communicate your way through it.</div>
-<h2 class="sec">Learning that adapts</h2><div class="card">Words you miss come back more often. Every mistake is saved to your notebook and turned into practice, and every test draws fresh questions.</div>
-<section class="hero" style="margin-top:32px"><div class="pat"></div><h1>Ready to begin your quest?</h1><button class="btn gold" onclick="go('auth','up')">Start Your Journey</button><button class="btn ghost" onclick="go('auth','in')">Log in</button></section>`}
-const LV=['A0 Absolute Beginner','A1 Beginner','A2 Elementary','B1 Intermediate','B2 Upper Intermediate','C1–C2 Advanced'];
-const $=s=>document.getElementById(s),sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-let users=JSON.parse(localStorage.tq_users||'{}'),cur=localStorage.tq_cur||null,me=cur&&users[cur];
-const save=()=>{try{localStorage.tq_users=JSON.stringify(users);localStorage.tq_cur=cur||''}catch(e){}};
-const say=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='th-TH';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
-const all=()=>U.flatMap(u=>u.items.map(i=>({th:i[0],rom:i[1],en:i[2],u:u.id})));
-function go(v,a){view=v;arg=a;render()}let view='land',arg;
-function nav(){$('lg').innerHTML=icon(36)+'<span class="wm">THAIQUEST</span>';$('nav').innerHTML=me?['dash:Dashboard','road:Roadmap','daily:Daily','notebook:Mistakes','vocab:Vocabulary','profile:Profile','help:Help'].map(x=>{const[k,l]=x.split(':');return`<button onclick="go('${k}')">${l}</button>`}).join(''):''}
-function auth(mode){const n=$('un').value.trim(),p=$('pw').value;if(!n||p.length<4){$('err').textContent='Enter a name and a password of 4+ characters.';return}
- const h=btoa(unescape(encodeURIComponent(p)));
- if(mode=='up'){if(users[n]){$('err').textContent='Name already taken.';return}users[n]={h,xp:0,streak:0,last:'',done:{},exam:{},miss:{},vocab:{}}}
- else if(!users[n]||users[n].h!=h){$('err').textContent='Wrong name or password.';return}
- cur=n;me=users[n];save();go('dash')}
-function out(){cur=null;me=null;save();go('land')}
-function lvOpen(l){return l==1||(me.exam['L'+(l-1)]||0)>=80}
-function bump(xp){me.xp+=xp;const d=new Date().toDateString();if(me.last!=d){const y=new Date(Date.now()-864e5).toDateString();me.streak=me.last==y?me.streak+1:1;me.last=d}save()}
-function weak(){return Object.entries(me.miss).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>e[0])}
-// question engine
-function mk(pool,n,withSent){const A=all();const w=pool.map(i=>[Math.random()/(1+(me.miss[i.th]||0)*2),i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
- const qs=w.slice(0,n).map((i,k)=>{const t=['listen','th2en','en2th'][k%3];const opts=sh(A.filter(x=>x.th!=i.th)).slice(0,3).concat(i);
-  const why=`${i.th} (${i.rom}) means “${i.en}”.`;
-  if(t=='en2th')return{p:`How do you write “${i.en}” in Thai?`,o:sh(opts).map(x=>x.th),a:i.th,k:i.th,u:i.u,why};
-  return{p:t=='listen'?'Listen and choose what you heard.':`What does ${i.th} mean?`,say:t=='listen'?i.th:0,show:t=='th2en'?i.th:0,o:sh(opts).map(x=>x.en),a:i.en,k:i.th,u:i.u,why}});
- if(withSent){const S=U.flatMap(u=>(pool.some(p=>p.u==u.id)?u.sent:[]).map(s=>({...s,u:u.id})));sh(S).slice(0,Math.max(1,Math.floor(n/5))).forEach(s=>qs.push({sent:s,p:`Build the sentence: “${s.en}”`,a:s.w.join(' '),k:s.w[0],u:s.u,why:`Correct order: ${s.w.join(' ')}.`}))}
- return sh(qs)}
-let Q;function run(qs,title,fin){Q={qs,i:0,ok:0,bad:[],title,fin,pick:[]};ask()}
-function ask(){const q=Q.qs[Q.i];if(!q){const pct=Math.round(Q.ok/Q.qs.length*100);return Q.fin(pct,Q.bad)}
- let h=`<div class="card"><div class="rom">${Q.title} · ${Q.i+1}/${Q.qs.length}</div><div class="bar"><i style="width:${Q.i/Q.qs.length*100}%"></i></div><h3>${q.p}</h3>`;
- if(q.show)h+=`<div class="th">${q.show}</div>`;if(q.say){h+=`<button class="btn" onclick="say('${q.say}')">🔊 Play</button>`;setTimeout(()=>say(q.say),300)}
- if(q.sent){Q.pick=[];h+=`<div id="slot" class="th" style="min-height:44px"></div><div>${sh(q.sent.w).map(w=>`<span class="tok" onclick="tok(this,'${w}')">${w}</span>`).join('')}</div><button class="btn" onclick="chk()">Check</button><button class="btn alt" onclick="Q.pick=[];ask()">Clear</button>`}
- else h+=q.o.map((o,j)=>`<button class="opt" onclick="ans(${j})">${o}</button>`).join('');
- $('app').innerHTML=h+`<p class="rom">💡 ${q.sent?'Tap the words in order, then Check. Press Clear to start over.':q.say?'Press Play to hear it again. Thai tones change meaning, so listen closely.':'Pick the best answer. Wrong answers are saved to your Mistake Notebook.'}</p><div id="fb"></div></div>`}
-function tok(e,w){Q.pick.push(w);e.style.display='none';$('slot').textContent=Q.pick.join(' ')}
-function ans(j){const q=Q.qs[Q.i];fin(q.o[j]==q.a,q.o[j],j)}
-function chk(){const q=Q.qs[Q.i];fin(Q.pick.join(' ')==q.a,Q.pick.join(' '))}
-function fin(ok,got,j){const q=Q.qs[Q.i];if(Q.done)return;Q.done=1;
- document.querySelectorAll('.opt').forEach((b,k)=>{if(b.textContent==q.a)b.classList.add('ok');else if(k===j)b.classList.add('bad');b.disabled=1});
- if(ok){Q.ok++;me.vocab[q.k]=1;if(me.miss[q.k])me.miss[q.k]=Math.max(0,me.miss[q.k]-1);if(!me.miss[q.k])delete me.miss[q.k]}
- else{Q.bad.push({q,got});me.miss[q.k]=(me.miss[q.k]||0)+1}
- save();$('fb').innerHTML=`<p style="color:var(--${ok?'ok':'bad'})"><b>${ok?'Correct!':'Not quite.'}</b> ${q.why}</p><button class="btn" onclick="Q.done=0;Q.i++;ask()">Next</button>`}
-function results(title,pct,bad,need,after){const pass=pct>=need;let h=`<div class="card"><h2>${title}: ${pct}%</h2><p style="color:var(--${pass?'ok':'bad'})"><b>${pass?'Passed!':`You need ${need}% to pass.`}</b></p>`;
- if(bad.length){h+='<h3>Review your mistakes</h3>'+bad.map(b=>`<p>❌ ${b.q.p}<br><span class="rom">You answered: ${b.got||'(nothing)'} · ${b.q.why}</span></p>`).join('');
-  const us=[...new Set(bad.map(b=>b.q.u))];h+=`<p class="tip">Review: ${us.map(u=>`<a href="#" onclick="go('lesson','${u}');return false" style="color:var(--or)">${U.find(x=>x.id==u).t}</a>`).join(', ')}</p>`}
- $('app').innerHTML=h+after+'</div><div class="card tip">💡 <b>Tip:</b> Read each explanation, then review the lesson linked above. Retakes use new questions.</div>'}
-// pages
-function render(){nav();const a=$('app');a.style.animation='none';a.offsetWidth;a.style.animation='';if(!me&&view!='land'&&view!='auth')view='land';
- if(view=='land')a.innerHTML=landing();else if(0)a.innerHTML=`<div class="card" style="text-align:center;padding:40px 20px"><h1 style="font-size:44px;color:var(--or)">THAIQUEST</h1><p class="th">เรียนภาษาไทย</p><p>A journey from your first Thai letter to fluent conversation. Listen, build sentences, and pass real exams to advance. No click-through progress.</p><button class="btn" onclick="go('auth','up')">Start your quest</button><button class="btn alt" onclick="go('auth','in')">Log in</button></div><div class="grid"><div class="card">🎧 Listen &amp; identify</div><div class="card">🧩 Build sentences</div><div class="card">🎯 80% to unlock levels</div><div class="card">📓 Mistake notebook</div></div>`;
- else if(view=='auth'){const up=arg=='up';a.innerHTML=`<div class="card"><h2>${up?'Create account':'Log in'}</h2><input id="un" placeholder="Username"><input id="pw" type="password" placeholder="Password"><p id="err" style="color:var(--bad)"></p><button class="btn" onclick="auth('${arg}')">${up?'Sign up':'Log in'}</button><button class="btn alt" onclick="go('auth','${up?'in':'up'}')">${up?'I have an account':'New here?'}</button></div>`}
- else if(view=='dash'){const n=U.length,d=Object.keys(me.done).length,v=Object.keys(me.vocab).length;const nx=U.find(u=>!me.done[u.id]);
-  a.innerHTML=`<h2>Welcome, ${cur}</h2><div class="grid"><div class="card"><b>${me.xp}</b> XP</div><div class="card">🔥 <b>${me.streak}</b> day streak</div><div class="card"><b>${d}/${n}</b> lessons</div><div class="card"><b>${v}</b> words mastered</div></div><div class="card"><b>Level 1 · ${LV[0]}</b><div class="bar"><i style="width:${d/n*100}%"></i></div><p>Exam best: ${me.exam.L1??'not taken'}${me.exam.L1!=null?'%':''}</p><p>Weakest: ${weak().join(' · ')||'none yet'}</p><button class="btn" onclick="go(${nx?`'lesson','${nx.id}'`:"'road'"})">${nx?'Next lesson: '+nx.t:'Go to roadmap'}</button></div>`}
- else if(view=='road'){a.innerHTML='<h2>Learning Roadmap</h2>'+LV.map((l,i)=>{const o=lvOpen(i+1),L=i+1;let h=`<div class="card ${o?'':'lock'}"><h3>${o?'🔓':'🔒'} Level ${L} · ${l}</h3>`;
-   if(L==1){h+=U.map(u=>`<p>${me.done[u.id]!=null?'✅':'⭕'} <a href="#" style="color:var(--or)" onclick="go('lesson','${u.id}');return false">${u.t}</a> ${me.done[u.id]!=null?`(${me.done[u.id]}%)`:''}</p>`).join('');
-    const ready=U.every(u=>(me.done[u.id]||0)>=60);h+=`<button class="btn" ${ready?'':'disabled'} onclick="exam()">Boss Exam</button>${ready?'':'<span class="rom"> Pass all unit tests (60%+) to unlock</span>'}`}
-   else h+=o?'<p>Unlocked! Lessons for this level are not written yet.</p>':`<p class="rom">Pass the Level ${L-1} exam with 80% to unlock.</p>`;return h+'</div>'}).join('')}
- else if(view=='lesson'){const u=U.find(x=>x.id==arg);a.innerHTML=`<h2>${u.t}</h2><div class="card tip">🎎 <b>Culture corner:</b> ${u.culture}</div><div class="grid">${u.items.map(i=>`<div class="card"><div class="th">${i[0]}</div><div class="rom">${i[1]}</div><div>${i[2]}</div><button class="btn alt" onclick="say('${i[0]}')">🔊</button></div>`).join('')}</div><button class="btn" onclick="unitTest('${u.id}')">Take unit test</button>`}
- else if(view=='daily'){const pool=all().filter(i=>me.vocab[i.th]||me.miss[i.th]);if(pool.length<4)a.innerHTML='<div class="card">Complete a unit test first to build your daily challenge pool.</div>';
-  else run(mk(pool,8),'Daily Challenge',(p,b)=>{bump(p>=60?15:5);results('Daily Challenge',p,b,60,'<button class="btn" onclick="go(\'dash\')">Dashboard</button>')})}
- else if(view=='notebook'){const m=all().filter(i=>me.miss[i.th]);a.innerHTML=`<h2>Mistake Notebook</h2>`+(m.length?m.map(i=>`<div class="card"><span class="th">${i.th}</span> <span class="rom">${i.rom}</span> — ${i.en}<br><span class="rom">missed ×${me.miss[i.th]}</span></div>`).join('')+'<button class="btn" id="pb">Practice my mistakes</button>':'<div class="card">No mistakes saved. Keep going!</div>');
-  if(m.length)$('pb').onclick=()=>run(mk(m,Math.min(8,m.length)),'Practice',(p,b)=>{bump(10);results('Practice',p,b,60,'<button class="btn" onclick="go(\'notebook\')">Back</button>')})}
- else if(view=='vocab'){const v=all().filter(i=>me.vocab[i.th]);a.innerHTML=`<h2>Vocabulary Collection (${v.length})</h2><div class="grid">${v.map(i=>`<div class="card"><div class="th">${i.th}</div><div class="rom">${i.rom}</div>${i.en}<br><button class="btn alt" onclick="say('${i.th}')">🔊</button></div>`).join('')||'<div class="card">Words you answer correctly are collected here.</div>'}</div>`}
- else if(view=='help'){a.innerHTML=`<h2>Tips &amp; Tricks</h2><div class="card"><p><span class="num">1</span><b>Follow the order.</b> Study a unit, take its test (60%+), then move to the next.</p><p><span class="num">2</span><b>Boss Exam = 80%.</b> Pass it to unlock the next level. Failed? Review the lessons it recommends and retake with new questions.</p><p><span class="num">3</span><b>Use your ears.</b> Tap 🔊 on every word and repeat it out loud. If you hear nothing, check your volume and that your browser has a Thai voice.</p><p><span class="num">4</span><b>Mind the tones.</b> The same syllable can mean different things, e.g. ไม่ (no) vs ใหม่ (new).</p><p><span class="num">5</span><b>Build sentences.</b> Tap the words in order, then Check. Press Clear to start over.</p><p><span class="num">6</span><b>Little and often.</b> The Daily Challenge keeps your streak and your memory fresh.</p><p><span class="num">7</span><b>Learn from mistakes.</b> Missed words go to the Mistake Notebook and come back more often in tests.</p><p><span class="num">8</span><b>Same browser.</b> Your progress is saved in this browser, so use the same one to continue.</p></div>`}
- else if(view=='profile'){a.innerHTML=`<div class="card"><h2>${cur}</h2><p>XP ${me.xp} · Streak ${me.streak} · Lessons ${Object.keys(me.done).length}/${U.length}</p><p>Test scores: ${[...Object.entries(me.done),...Object.entries(me.exam)].map(e=>e.join(': ')+'%').join(' · ')||'none yet'}</p><button class="btn alt" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme=='dark'?'light':'dark'">Toggle theme</button><button class="btn" onclick="out()">Log out</button></div>`}}
-function unitTest(id){const u=U.find(x=>x.id==id);const pool=u.items.map(i=>({th:i[0],rom:i[1],en:i[2],u:id}));
- run(mk(pool,Math.min(6,pool.length),1),u.t+' test',(p,b)=>{if(p>=(me.done[id]||0))me.done[id]=p;bump(Math.round(p/2));results('Unit test',p,b,60,`<button class="btn" onclick="unitTest('${id}')">Retake</button><button class="btn alt" onclick="go('road')">Roadmap</button>`)})}
-function exam(){run(mk(all(),16,1),'Level 1 Boss Exam',(p,b)=>{me.exam.L1=Math.max(me.exam.L1||0,p);bump(p>=80?100:20);results('Level 1 exam',p,b,80,p>=80?'<p>🎉 Level 2 is unlocked!</p><button class="btn" onclick="go(\'road\')">Roadmap</button>':'<button class="btn" onclick="exam()">Retake (new questions)</button>')})}
-render();
-const TP={auth:'Choose a username and a password of 4+ characters. Your progress is saved in this browser, so use the same one next time.',dash:'Start with the Next lesson button. Pass all four unit tests (60%+) to unlock the Level 1 Boss Exam. Come back daily to grow your streak. See Help for more tips.',road:'Study each unit, take its test, then the Boss Exam. You need 80% to unlock the next level, and you can retake as often as you like.',lesson:'Tap 🔊 on each card and say the word out loud. Read the culture corner, then take the unit test when you feel ready.',daily:'Eight quick questions from words you have studied. Correct answers collect words; mistakes return later.',notebook:'Words you miss are saved here. Practise them until they disappear from the list.',vocab:'Every word you answer correctly is collected here. Tap 🔊 to hear it again.',profile:'Progress stays saved after you log out. Log out when you share a device.'};
-function addTip(){const t=TP[view];if(t&&!document.querySelector('.opt,#slot'))$('app').insertAdjacentHTML('beforeend',`<div class="card tip">💡 <b>Tip:</b> ${t}</div>`)}
-const _r=render;render=function(){_r();addTip()};</script></body></html>
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyAW8FrEDHpoorAnMVqpHStnOXDv_lJukqE",
+  authDomain: "thaiquesty.firebaseapp.com",
+  projectId: "thaiquesty",
+  storageBucket: "thaiquesty.firebasestorage.app",
+  messagingSenderId: "951950960702",
+  appId: "1:951950960702:web:505f424dbc6c7db2ca496f"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
